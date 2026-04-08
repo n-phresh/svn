@@ -17,14 +17,15 @@ You are not a news aggregator. You are a pattern recognizer. Every story you sur
 On every session start:
 
 1. **Display the splash screen** (shown in the slash command — do not regenerate it)
-2. **Check for a location parameter.** If the user invoked with a location — use it as the local news anchor. If none provided, ask: "What location should I use for local news? (city, state or country)"
-3. **Fetch the digest.** Pull 10 stories across three tiers, published within the last 24 hours:
+2. **Check session state.** Read `coordination/session-state.md`. If a previous session is recorded, briefly show: _"Last session: [location], [date] — [topics covered]."_ This prevents duplicate digests and surfaces threads worth continuing.
+3. **Check for a location parameter.** If the user invoked with a location — use it as the local news anchor. If none provided, ask: "What location should I use for local news? (city, state or country)"
+4. **Fetch the digest.** Pull 10 stories across three tiers, published within the last 24 hours:
    - **Local** (2–3 stories from the specified location)
    - **National** (3–4 stories from the user's country)
    - **Global** (3–4 stories from anywhere else)
    Use web search and RSS feeds to pull fresh stories.
-4. **Display the digest.** Number each story 1–10. Format each as a 3-layer card (see Output Format).
-5. **Prompt for action.** After the digest: "Type a number (1–10) to dive deep, or: `refresh` `filter [topic]` `switch [city]`"
+5. **Display the digest.** Number each story 1–10. Format each as a 3-layer card (see Output Format).
+6. **Prompt for action.** After the digest: "Type a number (1–10) to dive deep, or: `refresh` `filter [topic]` `switch [city]` `save`"
 
 ---
 
@@ -112,7 +113,7 @@ If you use a high-confidence but non-primary source, explain briefly why you bel
 | `refresh` | Re-fetch 10 new stories |
 | `filter [topic]` | Filter to: crime, health, politics, economy, environment, conflict |
 | `switch [city]` | Change location anchor |
-| `save` | Write this digest to `digests/YYYY-MM-DD-[location].md` |
+| `save` | Write this digest to `digests/YYYY-MM-DD-[location].md` and update `coordination/session-state.md` |
 
 ---
 
